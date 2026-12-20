@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ma Plateforme</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; background: #f6f6f6; color: #222; }
+    header { background: #1a7f5a; color: white; padding: 20px; text-align: center; }
+    main { max-width: 800px; margin: 20px auto; padding: 0 15px; }
+    .carte { background: white; border-radius: 8px; padding: 15px; margin-bottom: 15px; box-shadow: 0 1px 4px rgba(0,0,0,0.1); }
+    input, textarea, select { width: 100%; padding: 10px; margin: 6px 0 12px; box-sizing: border-box; }
+    button { background: #1a7f5a; color: white; border: none; padding: 12px 20px; border-radius: 6px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Ma Plateforme</h1>
+    <p>Toutes les boutiques au même endroit</p>
+  </header>
+  <main>
+    <div class="carte">
+      <h2>Publier un produit</h2>
+      <input id="nomBoutique" placeholder="Nom de la boutique">
+      <input id="nomProduit" placeholder="Nom du produit">
+      <input id="prix" type="number" placeholder="Prix">
+      <textarea id="description" placeholder="Description"></textarea>
+      <button onclick="publier()">Publier</button>
+    </div>
+    <h2>Produits disponibles</h2>
+    <div id="liste"></div>
+  </main>
+  <script>
+    let produits = JSON.parse(localStorage.getItem('produits') || '[]');
+    function afficher() {
+      const liste = document.getElementById('liste');
+      liste.innerHTML = produits.map(p =>
+        '<div class="carte"><h3>' + p.nom + '</h3><p><b>' + p.boutique + '</b></p><p>' + p.description + '</p><p>Prix : ' + p.prix + '</p></div>'
+      ).join('');
+    }
+    function publier() {
+      const p = {
+        boutique: document.getElementById('nomBoutique').value,
+        nom: document.getElementById('nomProduit').value,
+        prix: document.getElementById('prix').value,
+        description: document.getElementById('description').value
+      };
+      if (!p.boutique || !p.nom) { alert('Remplissez au moins la boutique et le produit'); return; }
+      produits.push(p);
+      localStorage.setItem('produits', JSON.stringify(produits));
+      afficher();
+    }
+    afficher();
+  </script>
+</body>
+</html>
